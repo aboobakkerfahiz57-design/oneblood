@@ -71,7 +71,7 @@ img { display:block; max-width:100%; }
     url("India Blood Donation Hero Banner.png") center/cover no-repeat;
 }
 .hero::after { content:""; position:absolute; inset:auto 0 0; height:120px; background:linear-gradient(0deg,rgba(20,36,58,.10),transparent); pointer-events:none; }
-.hero-content { width:min(650px,62%); padding:76px 0 130px; position:relative; z-index:1; }
+.hero-content { width:min(650px,62%); padding:76px 0 150px; position:relative; z-index:1; }
 .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:var(--red-pale); color:var(--red); font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
 .hero h1 { font-family:Manrope,sans-serif; font-size:clamp(42px,5.3vw,70px); line-height:1.02; letter-spacing:-.065em; color:var(--navy); margin:22px 0 18px; }
 .hero h1 span { color:var(--red); }
@@ -80,7 +80,7 @@ img { display:block; max-width:100%; }
 .trust-row { display:flex; flex-wrap:wrap; gap:22px; color:var(--navy); font-size:12px; font-weight:800; }
 .trust-row span { display:inline-flex; align-items:center; gap:7px; }
 .trust-row b { color:var(--red); font-size:17px; }
-.hero-bottom { position:absolute; left:0; right:0; bottom:0; z-index:2; }
+.hero-bottom { position:absolute; left:0; right:0; bottom:0; z-index:2; padding-bottom:0; }
 .stats-bar { background:linear-gradient(105deg,#10233c,#1c3553); color:#fff; border-radius:22px; box-shadow:var(--shadow); display:grid; grid-template-columns:repeat(4,1fr); padding:21px 14px; }
 .stat { display:flex; align-items:center; justify-content:center; gap:14px; padding:3px 12px; border-right:1px solid rgba(255,255,255,.25); }
 .stat:last-child { border:0; }
@@ -94,7 +94,7 @@ img { display:block; max-width:100%; }
 .section-heading h2 { font-family:Manrope,sans-serif; font-size:clamp(30px,4vw,44px); line-height:1.1; letter-spacing:-.05em; color:var(--navy); margin:0 0 12px; }
 .section-heading h2 span { color:var(--red); }
 .section-heading p { color:var(--muted); margin:0; }
-.quick-search-wrap { margin-top:-50px; position:relative; z-index:5; }
+.quick-search-wrap { margin-top:28px; position:relative; z-index:5; }
 .search-panel { display:grid; grid-template-columns:250px 1fr; background:#fff; border:1px solid rgba(20,36,58,.08); border-radius:24px; box-shadow:var(--shadow); overflow:hidden; }
 .search-intro { padding:27px; color:#fff; background:linear-gradient(145deg,var(--red),#bd1d39); display:flex; flex-direction:column; justify-content:center; }
 .search-intro .big { font-size:38px; line-height:1; margin-bottom:10px; }
@@ -113,6 +113,13 @@ img { display:block; max-width:100%; }
 .field input,.field select,.field textarea { width:100%; border:1px solid #dce2ea; background:#fff; border-radius:12px; padding:12px 13px; outline:none; color:var(--ink); font-size:13px; }
 .field input:focus,.field select:focus,.field textarea:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(167,25,48,.09); }
 .field textarea { resize:vertical; min-height:100px; }
+
+.field input[type="file"] { padding:9px; background:#fbfcfe; }
+.photo-preview { width:86px; height:86px; border-radius:16px; object-fit:cover; border:1px solid var(--line); background:var(--soft); }
+.applicant-photo { width:48px; height:48px; border-radius:12px; object-fit:cover; background:var(--soft); border:1px solid var(--line); }
+.applicant-cell { display:flex; align-items:center; gap:10px; min-width:180px; }
+.applicant-cell small { display:block; color:var(--muted); }
+
 .form-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:16px; flex-wrap:wrap; }
 .notice { border:1px solid #f1d5da; background:#fff8f9; color:#78303c; border-radius:12px; padding:12px 14px; font-size:11px; margin-top:14px; }
 .results-area { margin-top:18px; display:grid; gap:10px; }
@@ -227,7 +234,7 @@ img { display:block; max-width:100%; }
   .stats-bar { grid-template-columns:repeat(2,1fr); row-gap:15px; }
   .stat:nth-child(2) { border-right:0; }
   .stat { justify-content:flex-start; }
-  .quick-search-wrap { margin-top:25px; }
+  .quick-search-wrap { margin-top:24px; }
   .search-panel { grid-template-columns:1fr; }
   .search-intro { padding:20px; }
   .search-intro .big { display:none; }
@@ -432,9 +439,10 @@ img { display:block; max-width:100%; }
       <div class="modal-body">
         <p style="color:var(--muted);font-size:12px;margin-top:0">Submit your details for review. Your application is not automatically approved. Medical eligibility is assessed only by licensed blood-centre personnel.</p>
         <div class="form-grid">
-          <div class="field"><label for="donorFullName">Full name *</label><input id="donorFullName" required maxlength="120"></div>
-          <div class="field"><label for="donorEmail">Email *</label><input id="donorEmail" type="email" required maxlength="180"></div>
-          <div class="field"><label for="donorPhone">Mobile number *</label><input id="donorPhone" type="tel" required maxlength="20"></div>
+          <div class="field"><label for="donorFullName">Full name *</label><input id="donorFullName" required maxlength="120" autocomplete="name"></div>
+          <div class="field"><label for="donorGender">Gender *</label><select id="donorGender" required><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option><option value="prefer_not_to_say">Prefer not to say</option></select></div>
+          <div class="field"><label for="donorEmail">Email *</label><input id="donorEmail" type="email" required maxlength="180" autocomplete="email"></div>
+          <div class="field"><label for="donorPhone">Mobile number *</label><input id="donorPhone" type="tel" required maxlength="20" autocomplete="tel"></div>
           <div class="field"><label for="donorDob">Date of birth *</label><input id="donorDob" type="date" required></div>
           <div class="field"><label for="donorBloodGroup">Blood group *</label><select id="donorBloodGroup" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
           <div class="field"><label for="donorState">State / UT *</label><select id="donorState" required><option value="">Select</option></select></div>
@@ -444,6 +452,12 @@ img { display:block; max-width:100%; }
           <div class="field"><label for="donorLastDonation">Last donation date (optional)</label><input id="donorLastDonation" type="date"></div>
           <div class="field"><label for="donorContactPreference">Preferred contact method</label><select id="donorContactPreference"><option>Email</option><option>Phone call</option><option>WhatsApp</option></select></div>
           <div class="field"><label for="donorAvailability">Availability</label><select id="donorAvailability"><option value="available">Available for contact</option><option value="temporarily_unavailable">Temporarily unavailable</option><option value="do_not_contact">Do not contact</option></select></div>
+          <div class="field" style="grid-column:1/-1">
+            <label for="donorPhoto">Profile photo (optional)</label>
+            <input id="donorPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+            <small style="color:var(--muted);font-size:10px">JPG, PNG or WEBP · Maximum 3 MB. Your photo is private during application review.</small>
+            <img id="donorPhotoPreview" class="photo-preview" alt="Selected profile photo preview" hidden>
+          </div>
           <div class="field" style="grid-column:1/-1"><label><input type="checkbox" id="donorConsentProcessing" required style="width:auto"> I consent to ONEBLOOD processing my application for registration review.</label></div>
           <div class="field" style="grid-column:1/-1"><label><input type="checkbox" id="donorConsentListing" required style="width:auto"> I agree that limited profile information may be shown in the public directory after approval and publication.</label></div>
           <div class="field" style="grid-column:1/-1"><label><input type="checkbox" id="donorConsentContact" required style="width:auto"> I understand contact details are shared only after I accept a contact request and grant permission.</label></div>
@@ -519,7 +533,7 @@ img { display:block; max-width:100%; }
       <div class="admin-view" id="admin-enquiries">
         <h1>New Enquiries</h1><p class="admin-subtitle">Every public donor application enters this review queue.</p>
         <div class="admin-toolbar"><button class="btn btn-outline btn-small" onclick="loadAdminData()">↻ Refresh</button></div>
-        <div class="admin-panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant</th><th>Blood group</th><th>Phone</th><th>Location</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiriesTable"><tr><td colspan="7">No records loaded.</td></tr></tbody></table></div></div>
+        <div class="admin-panel"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Applicant / Photo</th><th>Gender</th><th>Blood group</th><th>Phone</th><th>Location</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead><tbody id="enquiriesTable"><tr><td colspan="8">No records loaded.</td></tr></tbody></table></div></div>
       </div>
       <div class="admin-view" id="admin-donors">
         <h1>Donor Management</h1><p class="admin-subtitle">Manage donor publication and availability. Medical eligibility is not decided by ONEBLOOD administrators.</p>
@@ -849,6 +863,33 @@ async function insertPublicRecord(table,payload,message) {
   return true;
 }
 
+
+async function uploadDonorApplicationPhoto(file, applicationId) {
+  if (!file) return null;
+  const allowed = ["image/jpeg","image/png","image/webp"];
+  if (!allowed.includes(file.type)) throw new Error("Upload a JPG, PNG or WEBP image.");
+  if (file.size > 3 * 1024 * 1024) throw new Error("Profile photo must be 3 MB or smaller.");
+  if (!supabaseClient) return null;
+  const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${applicationId}/${crypto.randomUUID()}.${extension}`;
+  const {error} = await supabaseClient.storage
+    .from("donor-application-photos")
+    .upload(path,file,{contentType:file.type,upsert:false});
+  if (error) throw error;
+  return path;
+}
+async function getPrivatePhotoUrl(path) {
+  if (!path || !supabaseClient) return "";
+  const {data,error} = await supabaseClient.storage
+    .from("donor-application-photos")
+    .createSignedUrl(path,300);
+  if (error) {
+    console.warn("Could not create private photo URL:",error);
+    return "";
+  }
+  return data?.signedUrl || "";
+}
+
 /* =========================================================
    6. DONOR APPLICATION
    ========================================================= */
@@ -863,8 +904,15 @@ document.getElementById("donorRegistrationForm").addEventListener("submit",async
     toast("Please accept the required consent statements.");
     return;
   }
+  const photoFile = document.getElementById("donorPhoto").files[0] || null;
+  if (photoFile && (photoFile.size > 3 * 1024 * 1024 ||
+      !["image/jpeg","image/png","image/webp"].includes(photoFile.type))) {
+    toast("Choose a JPG, PNG or WEBP photo no larger than 3 MB.");
+    return;
+  }
   const payload = {
     full_name:valueOf("donorFullName"),
+    gender:valueOf("donorGender"),
     email:valueOf("donorEmail").toLowerCase(),
     phone:valueOf("donorPhone"),
     date_of_birth:valueOf("donorDob"),
@@ -879,12 +927,42 @@ document.getElementById("donorRegistrationForm").addEventListener("submit",async
     application_status:"submitted",
     consent_processing:true,
     consent_public_listing:true,
-    consent_contact_request:true
+    consent_contact_request:true,
+    profile_photo_path:null
   };
   setBusy(form,true);
-  const success = await insertPublicRecord("donor_applications",payload,"Your donor application has been submitted for ONEBLOOD review.");
-  setBusy(form,false);
-  if (success) { form.reset(); closeModal("donorModal"); }
+  if (!supabaseClient) {
+    console.info("Demo-only donor application. Not saved:",payload);
+    toast("Supabase is not connected. The form is ready, but applications cannot be stored until Supabase and its secure upload workflow are configured.");
+    setBusy(form,false);
+    return;
+  }
+  try {
+    // Create the application first; then upload its optional image into a private bucket.
+    const {data:application,error:insertError} = await supabaseClient
+      .from("donor_applications").insert(payload).select("id").single();
+    if (insertError) throw insertError;
+    if (photoFile) {
+      const photoPath = await uploadDonorApplicationPhoto(photoFile,application.id);
+      if (photoPath) {
+        const {error:updateError} = await supabaseClient
+          .from("donor_applications")
+          .update({profile_photo_path:photoPath})
+          .eq("id",application.id);
+        if (updateError) throw updateError;
+      }
+    }
+    toast("Your donor application has been submitted for ONEBLOOD review.");
+    form.reset();
+    document.getElementById("donorPhotoPreview").hidden = true;
+    document.getElementById("donorPhotoPreview").removeAttribute("src");
+    closeModal("donorModal");
+  } catch (error) {
+    console.error("Donor application submission:",error);
+    toast(error.message || "Application submission failed. Check your Supabase schema and storage policies.");
+  } finally {
+    setBusy(form,false);
+  }
 });
 
 /* =========================================================
@@ -1212,14 +1290,24 @@ function renderOverviewApplications(rows) {
 }
 function renderApplications(rows) {
   const target = document.getElementById("enquiriesTable");
-  if (!rows.length) { target.innerHTML = '<tr><td colspan="7">No donor applications found.</td></tr>'; return; }
+  if (!rows.length) { target.innerHTML = '<tr><td colspan="8">No donor applications found.</td></tr>'; return; }
   target.innerHTML = rows.map((row) => `
-    <tr><td><strong>${safeText(row.full_name)}</strong><br><small>${safeText(row.email)}</small></td>
+    <tr><td><div class="applicant-cell">
+      <img class="applicant-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='100%25' height='100%25' fill='%23f1f3f6'/%3E%3Ccircle cx='24' cy='18' r='9' fill='%239aa5b5'/%3E%3Cpath d='M7 46c1-11 8-16 17-16s16 5 17 16' fill='%239aa5b5'/%3E%3C/svg%3E" alt="">
+      <div><strong>${safeText(row.full_name)}</strong><br><small>${safeText(row.email)}</small>
+      ${row.profile_photo_path ? `<br><button class="btn btn-outline btn-small" onclick="viewApplicantPhoto('${safeText(row.profile_photo_path)}')">View photo</button>` : `<br><small>No photo</small>`}</div>
+    </div></td>
+    <td>${safeText(row.gender || "—")}</td>
     <td>${safeText(row.blood_group)}</td><td>${safeText(row.phone)}</td>
     <td>${safeText([row.city,row.district,row.state].filter(Boolean).join(", "))}</td>
     <td>${safeText(row.created_at ? new Date(row.created_at).toLocaleDateString() : "")}</td>
     <td><span class="status ${statusClass(row.application_status)}">${safeText(row.application_status)}</span></td>
     <td><button class="btn btn-outline btn-small" onclick="reviewApplication('${safeText(row.id)}')">Review</button></td></tr>`).join("");
+}
+async function viewApplicantPhoto(path) {
+  const url = await getPrivatePhotoUrl(path);
+  if (!url) { toast("Photo could not be opened. Check the private storage bucket policy."); return; }
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 function renderDonors(rows) {
   const target = document.getElementById("donorsTable");
@@ -1252,7 +1340,7 @@ async function reviewApplication(applicationId) {
     .select("*").eq("id",applicationId).single();
   if (error || !application) { toast("Could not load application."); return; }
   const choice = prompt(
-    `Applicant: ${application.full_name}\nBlood group: ${application.blood_group}\nLocation: ${application.city}, ${application.district}, ${application.state}\nPhone: ${application.phone}\n\nCall the applicant, then enter APPROVE, REJECT or CORRECTION.`
+    `Applicant: ${application.full_name}\nGender: ${application.gender || "Not supplied"}\nBlood group: ${application.blood_group}\nLocation: ${application.city}, ${application.district}, ${application.state}\nPhone: ${application.phone}\nPhoto: ${application.profile_photo_path ? "Uploaded" : "Not supplied"}\n\nCall the applicant, review the details, then enter APPROVE, REJECT or CORRECTION.`
   );
   if (!choice) return;
   const decision = choice.trim().toUpperCase();
@@ -1546,6 +1634,19 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
   link.addEventListener("click",() => document.getElementById("navLinks").classList.remove("open"));
 });
 document.getElementById("languageSelect").addEventListener("change",(event) => setLanguage(event.target.value));
+document.getElementById("donorPhoto").addEventListener("change",(event) => {
+  const file = event.target.files[0];
+  const preview = document.getElementById("donorPhotoPreview");
+  if (!file) { preview.hidden = true; preview.removeAttribute("src"); return; }
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 3 * 1024 * 1024) {
+    event.target.value = "";
+    preview.hidden = true;
+    toast("Choose a JPG, PNG or WEBP photo no larger than 3 MB.");
+    return;
+  }
+  preview.src = URL.createObjectURL(file);
+  preview.hidden = false;
+});
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 populateStateSelects();
 const initialLanguage = localStorage.getItem("oneblood-language") || "en";
@@ -1605,6 +1706,24 @@ message_campaigns
 Implement the exact columns, constraints, indexes and relationships in
 database migrations before connecting this page. The payloads and SELECTs
 in this file show the minimum expected field names, not a deployed schema.
+
+PRIVATE STORAGE BUCKET
+----------------------
+Create a private Supabase Storage bucket named:
+  donor-application-photos
+Allow only authenticated founder/admin users to read objects and issue
+short-lived signed URLs. For public application uploads, do not leave a
+wide-open anonymous bucket policy in production. Prefer a rate-limited,
+validated Edge Function or signed-upload workflow. The browser code above
+shows the client integration point; the final storage policies and upload
+workflow must be deployed and tested before enabling photo uploads.
+
+DONOR PASSWORDS
+---------------
+Do not collect passwords in the public application form. After founder
+approval, a trusted server-side Edge Function should send a Supabase Auth
+invitation or password-setup link. The donor sets their own password.
+Never display, email, store or let the founder view a donor password.
 
 SECURE RPC FUNCTIONS REFERENCED
 -------------------------------
