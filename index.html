@@ -983,31 +983,28 @@ document.getElementById("donorRegistrationForm").addEventListener("submit",async
     return;
   }
   try {
-    // Create the application first; then upload its optional image into a private bucket.
-    const {data:application,error:insertError} = await supabaseClient
-      .from("donor_applications").insert(payload).select("id").single();
+    // Submit without requesting private application data.
+    const { error: insertError } = await supabaseClient
+        .from("donor_applications")
+        .insert(payload);
+
     if (insertError) throw insertError;
-    if (photoFile) {
-      const photoPath = await uploadDonorApplicationPhoto(photoFile,application.id);
-      if (photoPath) {
-        const {error:updateError} = await supabaseClient
-          .from("donor_applications")
-          .update({profile_photo_path:photoPath})
-          .eq("id",application.id);
-        if (updateError) throw updateError;
-      }
-    }
+
     toast("Your donor application has been submitted for ONEBLOOD review.");
+
     form.reset();
+
     document.getElementById("donorPhotoPreview").hidden = true;
     document.getElementById("donorPhotoPreview").removeAttribute("src");
+
     closeModal("donorModal");
-  } catch (error) {
-    console.error("Donor application submission:",error);
-    toast(error.message || "Application submission failed. Check your Supabase schema and storage policies.");
-  } finally {
-    setBusy(form,false);
-  }
+
+} catch (error) {
+    console.error("Donor application submission:", error);
+    toast(error.message || "Application submission failed.");
+} finally {
+    setBusy(form, false);
+}
 });
 
 /* =========================================================
