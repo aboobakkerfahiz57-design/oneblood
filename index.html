@@ -450,7 +450,7 @@ img { display:block; max-width:100%; }
           <div class="field"><label for="donorCity">City / Town *</label><input id="donorCity" required maxlength="100"></div>
           <div class="field"><label for="donorPincode">PIN code *</label><input id="donorPincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></div>
           <div class="field"><label for="donorLastDonation">Last donation date (optional)</label><input id="donorLastDonation" type="date"></div>
-          <div class="field"><label for="donorContactPreference">Preferred contact method</label><select id="donorContactPreference"><option>Email</option><option>Phone call</option><option>WhatsApp</option></select></div>
+          <div class="field"><label for="donorContactPreference">Preferred contact method</label><select id="donorContactPreference" required><option value="" selected disabled>Select contact method</option><option value="email">Email</option><option value="phone">Phone call</option><option value="whatsapp">WhatsApp</option></select></div>
           <div class="field"><label for="donorAvailability">Availability</label><select id="donorAvailability"><option value="available">Available for contact</option><option value="temporarily_unavailable">Temporarily unavailable</option><option value="do_not_contact">Do not contact</option></select></div>
           <div class="field" style="grid-column:1/-1">
             <label for="donorPhoto">Profile photo (optional)</label>
@@ -953,6 +953,12 @@ document.getElementById("donorRegistrationForm").addEventListener("submit",async
   if (photoFile && (photoFile.size > 3 * 1024 * 1024 ||
       !["image/jpeg","image/png","image/webp"].includes(photoFile.type))) {
     toast("Choose a JPG, PNG or WEBP photo no larger than 3 MB.");
+    return;
+  }
+  // Private photo upload is intentionally disabled until its signed-upload
+  // Edge Function and Storage policies are deployed. Never silently discard it.
+  if (photoFile) {
+    toast("Profile photo upload is not enabled yet. Please remove the photo and submit your application; you can provide it during founder review.");
     return;
   }
   const payload = {
