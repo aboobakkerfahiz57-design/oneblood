@@ -495,6 +495,51 @@ img { display:block; max-width:100%; }
   </div>
 </div>
 
+<!-- ONEBLOOD DONOR LOGIN MODAL -->
+<div class="modal" id="donorLoginModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>ONEBLOOD Donor Login</h2>
+      <button class="modal-close" type="button"
+        onclick="closeModal('donorLoginModal')">×</button>
+    </div>
+
+    <form id="donorLoginForm">
+      <div class="modal-body">
+        <p>Welcome back to ONEBLOOD.</p>
+
+        <div class="field">
+          <label for="donorLoginEmail">Email address</label>
+          <input id="donorLoginEmail" type="email"
+            required autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="donorLoginPassword">Password</label>
+          <input id="donorLoginPassword" type="password"
+            required autocomplete="current-password">
+        </div>
+
+        <p>
+          <button type="button" class="btn btn-outline"
+            onclick="showDonorPasswordSetup()">
+            Set or reset password
+          </button>
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline"
+          onclick="closeModal('donorLoginModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          Donor Login
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- END ONEBLOOD DONOR LOGIN MODAL -->
+
 <!-- Privacy / terms information -->
 <div class="modal" id="policyModal" role="dialog" aria-modal="true">
   <div class="modal-card"><div class="modal-header"><h2 id="policyTitle">ONEBLOOD Information</h2><button class="modal-close" onclick="closeModal('policyModal')">×</button></div><div class="modal-body" id="policyContent"></div><div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('policyModal')">Close</button></div></div>
